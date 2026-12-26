@@ -5,9 +5,9 @@ use std::fmt;
 use std::num::NonZeroU64;
 use tough::schema::{Role, RoleType, Root, Signed};
 
-/// The production root. The owner has not provisioned one, so a production
-/// client accepts nothing. The file added here holds public keys only.
-const PRODUCTION: Option<&[u8]> = None;
+/// The production root, signed by the owner on 2026-12-26. It holds public
+/// keys only.
+const PRODUCTION: Option<&[u8]> = Some(include_bytes!("../../../trust/1.root.json"));
 
 /// Which clients a root is for. Every root has the name in its signed part.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
