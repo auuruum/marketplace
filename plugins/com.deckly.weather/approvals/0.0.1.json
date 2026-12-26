@@ -1,0 +1,45 @@
+{
+  "id": "com.deckly.weather",
+  "version": "0.0.1",
+  "publisher": "deckly",
+  "authorization": "owner authorization, no independent review",
+  "approver": 132217203,
+  "approved_at": "2026-12-26T20:22:55Z",
+  "run": 52003597619,
+  "pull_request": 5,
+  "head": "d0014e97256ac2e71b0986a10001a8b99859946c",
+  "registry": "3b860cc188228b76484027aac4caa202870ca063",
+  "submitter": 132217203,
+  "pushers": [
+    132217203
+  ],
+  "publisher_account": 355535738,
+  "builders": [
+    "deckly-app/plugin-workflows/.github/workflows/build-plugin.yml@5b10a54fe1ebcda03845b64735ae68c61dfc2562"
+  ],
+  "previous": null,
+  "candidate": "80783c21f21658140d81a8aabf1b804f060f6718b141a3c059f6fdaf0ac0ff53",
+  "files": [
+    {
+      "path": "plugins/com.deckly.weather/media/backgrounds.png",
+      "sha256": "3111b89b25594192f4faebe357f2ac1fd6222544c869999ed7cebd675e80477b"
+    },
+    {
+      "path": "plugins/com.deckly.weather/media/icon.png",
+      "sha256": "996019798eea452f648939cf1aabf890b1a6492037b10c58974a7f0dfbe82d89"
+    },
+    {
+      "path": "plugins/com.deckly.weather/media/keys.png",
+      "sha256": "a99dcee93774ab9c66ac5285769bc60794ab552eeade4cb3d33a788457316fef"
+    },
+    {
+      "path": "plugins/com.deckly.weather/plugin.json",
+      "sha256": "462ee01ebd9dec5b9349b64b8adf11dd14ec62c606f55d63bbe1eb177ec43c9c"
+    },
+    {
+      "path": "plugins/com.deckly.weather/releases/0.0.1.json",
+      "sha256": "44afcb9e22e889365d046bb337a9cafb2a818535126662782e761769fde9bcd2"
+    }
+  ],
+  "superseded": []
+}

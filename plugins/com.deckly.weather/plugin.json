@@ -1,0 +1,9 @@
+{
+  "id": "com.deckly.weather",
+  "badge": "deckly",
+  "publisher": {
+    "id": "deckly",
+    "name": "Deckly"
+  },
+  "repository": "https://github.com/deckly-app/weather"
+}
