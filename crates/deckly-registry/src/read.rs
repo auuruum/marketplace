@@ -1,8 +1,9 @@
 //! Bounded reading of registry files. Check each folder before its children.
 
+use deckly_catalog::limits::MAX_LISTINGS;
 use serde::de::DeserializeOwned;
 use std::fs::{self, File};
-use std::io::Read;
+use std::io::{ErrorKind, Read};
 use std::path::{Path, PathBuf};
 
 pub fn folder(dir: &Path) -> Result<(), String> {
@@ -27,6 +28,19 @@ pub fn entries(dir: &Path, max: usize) -> Result<Vec<PathBuf>, String> {
     }
     paths.sort();
     Ok(paths)
+}
+
+/// The folders of all plugins. Git keeps no empty folders, so a registry
+/// before its first plugin has none. Without a policy either, it is not a
+/// registry, and the missing folder is an error.
+pub fn plugins(registry: &Path) -> Result<Vec<PathBuf>, String> {
+    let dir = registry.join("plugins");
+    let missing =
+        |path: &Path| fs::symlink_metadata(path).is_err_and(|e| e.kind() == ErrorKind::NotFound);
+    if missing(&dir) && !missing(&registry.join("policy.json")) {
+        return Ok(Vec::new());
+    }
+    entries(&dir, MAX_LISTINGS)
 }
 
 /// A regular file of at most `max` bytes.
