@@ -20,9 +20,7 @@ pub use approval::Authorization;
 pub use write::write;
 
 use approval::Approval;
-use deckly_catalog::limits::{
-    MAX_CATALOG_BYTES, MAX_LISTINGS, MAX_RELEASES, MAX_REVOCATIONS_BYTES, MAX_TARGETS,
-};
+use deckly_catalog::limits::{MAX_CATALOG_BYTES, MAX_RELEASES, MAX_REVOCATIONS_BYTES, MAX_TARGETS};
 use deckly_catalog::{
     CATALOG_FILE, Catalog, FORMAT, Listing, Publisher, REVOCATIONS_FILE, Revocations, Withheld,
 };
@@ -155,8 +153,12 @@ pub fn load(root: &Path) -> Result<Snapshot, Vec<String>> {
         unlisted: Vec::new(),
         suspended: Vec::new(),
     };
-    let Some(plugins) = loader.entries(&root.join("plugins"), MAX_LISTINGS) else {
-        return Err(loader.problems);
+    let plugins = match read::plugins(root) {
+        Ok(plugins) => plugins,
+        Err(e) => {
+            loader.problem(&root.join("plugins"), &e);
+            return Err(loader.problems);
+        }
     };
     for dir in plugins {
         if loader.problems.len() == MAX_PROBLEMS {

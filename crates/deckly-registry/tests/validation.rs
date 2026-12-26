@@ -30,6 +30,16 @@ fn the_fixture_registry_is_valid() {
 }
 
 #[test]
+fn a_registry_without_plugins_is_valid_but_another_folder_is_not() {
+    let registry = Registry::fixture();
+    fs::remove_dir_all(registry.root().join("plugins")).unwrap();
+    let text = registry.validate().success();
+    assert_eq!(text, "valid: 0 plugins, 0 approved releases\n");
+    fs::remove_file(registry.root().join("policy.json")).unwrap();
+    refuses(&registry, "plugins", "plugins: ");
+}
+
+#[test]
 fn only_approved_releases_enter_the_catalog() {
     for review in ["rejected", "pending", "superseded"] {
         let registry = Registry::fixture();

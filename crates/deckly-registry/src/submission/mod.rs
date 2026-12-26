@@ -340,10 +340,7 @@ fn published(folder: &Path) -> Result<(Option<record::Plugin>, Vec<record::Relea
 
 /// ID and publisher ID of all other plugins in the trusted registry.
 fn others(registry: &Path, id: &str) -> Result<Vec<(String, String)>, String> {
-    let plugins = read::entries(
-        &registry.join("plugins"),
-        deckly_catalog::limits::MAX_LISTINGS,
-    )?;
+    let plugins = read::plugins(registry)?;
     let mut others = Vec::new();
     for dir in plugins {
         let plugin: record::Plugin = read::json(&dir.join("plugin.json"))?;

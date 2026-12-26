@@ -198,6 +198,22 @@ fn new_listing(id: &str, badge: &str) -> Submission {
     })
 }
 
+/// Git keeps no empty folders, so a new registry has no `plugins` at all.
+#[test]
+fn the_first_plugin_of_a_registry_can_be_submitted() {
+    let first = new_listing("com.example.sun", "community");
+    fs::remove_dir_all(first.registry.root().join("plugins")).unwrap();
+    for other in fs::read_dir(first.submitted.root().join("plugins")).unwrap() {
+        let other = other.unwrap();
+        if other.file_name() != "com.example.sun" {
+            fs::remove_dir_all(other.path()).unwrap();
+        }
+    }
+    let report = first.check();
+    let blocked = |check| report.blockers.first.iter().any(|b| b.check == check);
+    assert!(!blocked(Check::Record) && !blocked(Check::Publisher));
+}
+
 #[test]
 fn a_new_id_stays_out_of_the_namespaces_of_others() {
     use Check::Publisher;
