@@ -126,7 +126,8 @@ fn a_site_is_checked_before_it_is_deployed_and_the_host_after() {
     assert!(generate.contains("previous=(--previous last-good/catalog.json)"));
     // The checks come before the uploads that the next jobs use.
     let at = |text: &str| check.find(text).unwrap();
-    assert!(at("deckly-registry publish") < at("deckly-sign verify"));
+    assert!(at("deckly-registry publish") < at("deckly-registry pages"));
+    assert!(at("deckly-registry pages") < at("deckly-sign verify"));
     assert!(at("deckly-sign verify") < at("upload-artifact"));
     assert!(at("upload-artifact") < at("upload-pages-artifact"));
     // The record goes on from the site that was read, and is never forced.
