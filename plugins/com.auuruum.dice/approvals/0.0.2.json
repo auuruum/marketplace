@@ -1,0 +1,41 @@
+{
+  "id": "com.auuruum.dice",
+  "version": "0.0.2",
+  "publisher": "auuruum",
+  "authorization": "owner authorization, no independent review",
+  "approver": 132217203,
+  "approved_at": "2026-12-27T05:42:51Z",
+  "run": 52064314368,
+  "pull_request": 9,
+  "head": "724bad8c385715f291c0eae80243d590468b0623",
+  "registry": "16ad350abe03d6834a3e18982ccc587c53294e9c",
+  "submitter": 132217203,
+  "pushers": [
+    132217203
+  ],
+  "publisher_account": 132217203,
+  "builders": [
+    "deckly-app/plugin-workflows/.github/workflows/build-plugin.yml@5b10a54fe1ebcda03845b64735ae68c61dfc2562"
+  ],
+  "previous": "0.0.1",
+  "candidate": "2ec0d007b22ba85d2dc7de4d6adda9792ef370aad448893715c3ae236871c5f7",
+  "files": [
+    {
+      "path": "plugins/com.auuruum.dice/media/banner.png",
+      "sha256": "70d9b9678fbdf84d9ac6fa4a7d65310fb3f5c19ca769e6643f21619c3b55cf9d"
+    },
+    {
+      "path": "plugins/com.auuruum.dice/media/icon-d04e1e1e2fca.png",
+      "sha256": "d04e1e1e2fcaa9b9a5e83673fec1509b6b25b87a3f6ca555ccbc2dad15033a0c"
+    },
+    {
+      "path": "plugins/com.auuruum.dice/media/keys-ea1bc5a7d6d1.png",
+      "sha256": "ea1bc5a7d6d16735348c1d9b69a0be48ca56c06c5113556633d5db053fb0dbe0"
+    },
+    {
+      "path": "plugins/com.auuruum.dice/releases/0.0.2.json",
+      "sha256": "d29f174c3635b71371b64565ea78cb11dc617700e234a314419f86d374f475ab"
+    }
+  ],
+  "superseded": []
+}
