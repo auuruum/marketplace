@@ -108,6 +108,10 @@ puts a generated catalog and its signed documents on a host folder, in an
 order that keeps the previous generation readable until the new one is
 complete. See [publishing.md](publishing.md).
 
+`deckly-registry pages <generated-folder> <site-folder>` writes the web page of
+each plugin, where a README's button "Install in Deckly" leads. See
+[publishing.md](publishing.md#the-plugins-web-pages).
+
 `deckly-registry check <registry> <submitted-registry> <report-folder>
 --submitter <GitHub account number>` checks one submitted release before there
 is a pull request. With `--pull-request <owner/registry> <number>` instead, it
@@ -160,7 +164,7 @@ full commit of `deckly-app/plugin-workflows`.
 | Provenance | No signed evidence for this file, repository, commit and an approved builder | |
 | Archive | Unsafe, repeated or case-colliding paths, links, encryption, data around the archive, more than 100 MB packed or 300 MB unpacked, 50,000 files | Programs that the manifest does not name, names that are not ASCII |
 | Manifest | ID, version, name, license, protocol, actions or targets differ from the record, a program or image is missing, a program is for another system | Author is not the publisher's name, program not marked as executable |
-| Images | Missing, not as recorded, not a valid still PNG, more than 4096 pixels wide or high, no permission, not used | No screenshots |
+| Images | Missing, not as recorded, not a valid still PNG, more than 4096 pixels wide or high, no permission, not used, no screenshot | |
 | Access | | New access or reason, new paid service, nothing declared |
 | Dependencies | No `Cargo.lock`, a known vulnerability | Unmaintained, unsound or withdrawn crates, crates not from crates.io, no comparison with the published release |
 

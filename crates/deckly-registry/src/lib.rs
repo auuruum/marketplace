@@ -9,6 +9,7 @@ mod approval;
 mod clients;
 mod identity;
 mod image;
+pub mod pages;
 pub mod publish;
 mod read;
 mod record;

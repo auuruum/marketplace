@@ -2,7 +2,7 @@
 //! the catalog and puts it with its signed documents on a host.
 
 use deckly_registry::publish::{Publication, read_signed};
-use deckly_registry::{Authorization, load, submission, write};
+use deckly_registry::{Authorization, load, pages, submission, write};
 use std::ffi::OsString;
 use std::path::Path;
 use std::process::ExitCode;
@@ -10,6 +10,7 @@ use std::process::ExitCode;
 const USAGE: &str = "usage: deckly-registry validate <registry>
        deckly-registry generate <registry> <new-folder> [--previous <catalog.json>]
        deckly-registry publish <generated-folder> <signed-folder> <site-folder>
+       deckly-registry pages <generated-folder> <site-folder>
        deckly-registry check <registry> <submitted-registry> <report-folder> --submitter <GitHub account number>
        deckly-registry check <registry> <submitted-registry> <report-folder> --pull-request <owner/registry> <number>
        deckly-registry approve <registry> <submitted-registry> <new-folder> --pull-request <owner/registry> <number> \
@@ -33,6 +34,11 @@ fn main() -> ExitCode {
         }
         [command, generated, signed, site] if command == "publish" => {
             publish(generated, signed, site)
+        }
+        [command, generated, site] if command == "pages" => {
+            pages::write(Path::new(generated), Path::new(site))
+                .map(|count| println!("wrote the pages of {count} plugins"))
+                .map_err(|e| vec![e])
         }
         [command, registry, submitted, out, option, submitter]
             if command == "check" && option == "--submitter" =>

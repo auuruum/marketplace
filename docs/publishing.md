@@ -86,6 +86,33 @@ finds mistakes, not a host that was taken over. Unsigned `catalog.json` and
 directly for this, and so needs a C compiler to build, as `deckly-trust`
 does. It does not depend on `deckly-trust`.
 
+## The plugins' web pages
+
+`deckly-registry pages <generated-folder> <site-folder>` writes
+`plugins/<id>/index.html` for every plugin in the catalog, and `buttons/` with
+the pictures for READMEs. The workflow runs it after `publish`, so a newly
+listed plugin has its page with the publication that lists it. Its author does
+nothing.
+
+- The button **Install in Deckly** in a README leads to that page, as GitHub
+  removes `deckly:` links from READMEs. The page has **Open in Deckly**
+  (`deckly://install/<id>`), **Get Deckly**, and the line for the README.
+- The page of a listed plugin opens that link by itself (`http-equiv="refresh"`),
+  so who has Deckly gets there with the one click in the README, after the
+  browser's own question. Who does not have it stays on the page. A suspended
+  plugin's page opens nothing by itself.
+- No scripts, so it cannot tell whether Deckly is installed. It says from which
+  version on Deckly opens the links: `FIRST_DECKLY` in
+  `crates/deckly-registry/src/pages.rs`. **Set it to the version that is
+  released with them before the first pages are published.**
+- A suspended plugin's page says why. An unlisted one's too, without the link.
+  A plugin that is not in the catalog has no page.
+- The pages are not signed, and Deckly never reads them. Somebody who can
+  change them can send people elsewhere, as with any web page, but a link only
+  names an ID, and Deckly shows and installs from the signed catalog alone.
+- Unlike the signed files, they are replaced with each publication. The names
+  in `buttons/` never change: READMEs of other people refer to them.
+
 ## Upload order
 
 | Step | Files |
@@ -173,7 +200,7 @@ has done [owner-setup.md](owner-setup.md), it stops in the first job.
 | --- | --- | --- |
 | Generate | Builds the tools, gets the last site from the branch `catalog-site`, generates with `--previous` | Nothing secret. Reads the repository |
 | Sign | Runs the finished `deckly-sign sign` | The signer's key, in the environment `catalog-signing` |
-| Check | Runs `publish` into the site, and `verify` on all of it | Nothing |
+| Check | Runs `publish` and `pages` into the site, and `verify` on all of it | Nothing |
 | Record | Commits the new site to `catalog-site` | May write to the repository |
 | Deploy | Replaces the site on GitHub Pages | May deploy, in the environment `github-pages` |
 | Verify the host | Runs `verify` on the real address, for up to 25 minutes | Nothing |

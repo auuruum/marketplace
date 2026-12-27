@@ -170,6 +170,7 @@ jobs:
           chmod +x tools/deckly-registry tools/deckly-sign
           cp -R site before
           tools/deckly-registry publish generated signed site
+          tools/deckly-registry pages generated site
           before=()
           if [ "$FIRST" != true ]; then
             before=(--before before)
