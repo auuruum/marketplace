@@ -1,0 +1,95 @@
+{
+  "id": "com.auuruum.dice",
+  "version": "0.0.2",
+  "review": "approved",
+  "name": "Dice",
+  "summary": "Roll dice, flip a coin or pick a random number with one key press.",
+  "description": "Roll Dice: D4 to D100 or your own number of sides, up to 100 dice and a modifier. One D20 marks a natural 20 and a natural 1.\n\nCoin Flip: Heads or Tails.\n\nRandom Number: any whole number between two limits.\n\nResults come from your computer's own random source, without a network. The short animation can be turned off.\n\nA personal plugin by auuruum, who also maintains Deckly. It is not an official Deckly plugin.\n\nTested with simulated keys. Not yet tried on a device.",
+  "license": "MIT",
+  "categories": [
+    "fun"
+  ],
+  "tags": [
+    "dice",
+    "d20",
+    "coin",
+    "random",
+    "tabletop"
+  ],
+  "actions": [
+    {
+      "id": "com.auuruum.dice.roll",
+      "name": "Roll Dice"
+    },
+    {
+      "id": "com.auuruum.dice.coin",
+      "name": "Coin Flip"
+    },
+    {
+      "id": "com.auuruum.dice.number",
+      "name": "Random Number"
+    }
+  ],
+  "deckly": {
+    "min": "0.0.6"
+  },
+  "protocol": 1,
+  "source": {
+    "repository": "https://github.com/auuruum/dice",
+    "revision": "9e0f53057e3b4102984b65a58ca7624ce1e998c4"
+  },
+  "packages": [
+    {
+      "url": "https://github.com/auuruum/dice/releases/download/v0.0.2/com.auuruum.dice-0.0.2.decklyPlugin",
+      "bytes": 1722701,
+      "sha256": "771a6378d51f23d3651cfcbb7b05f543264b290bae21da55454158f4f8e11194",
+      "targets": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "sessions": [
+            "x11",
+            "wayland"
+          ]
+        },
+        {
+          "target": "x86_64-pc-windows-msvc"
+        },
+        {
+          "target": "aarch64-apple-darwin"
+        }
+      ]
+    }
+  ],
+  "changelog": "New look: a die, a coin and number cards on the keys, larger results, and your wallpaper stays visible behind them. New icon and pictures.",
+  "access": [],
+  "paid_services": [],
+  "support_url": "https://github.com/auuruum/dice/issues",
+  "media": {
+    "icon": {
+      "file": "icon-d04e1e1e2fca.png",
+      "sha256": "d04e1e1e2fcaa9b9a5e83673fec1509b6b25b87a3f6ca555ccbc2dad15033a0c",
+      "bytes": 25035,
+      "width": 512,
+      "height": 512,
+      "redistributable": true
+    },
+    "screenshots": [
+      {
+        "file": "keys-ea1bc5a7d6d1.png",
+        "sha256": "ea1bc5a7d6d16735348c1d9b69a0be48ca56c06c5113556633d5db053fb0dbe0",
+        "bytes": 697764,
+        "width": 1920,
+        "height": 1080,
+        "redistributable": true
+      }
+    ],
+    "banner": {
+      "file": "banner.png",
+      "sha256": "70d9b9678fbdf84d9ac6fa4a7d65310fb3f5c19ca769e6643f21619c3b55cf9d",
+      "bytes": 158710,
+      "width": 1600,
+      "height": 560,
+      "redistributable": true
+    }
+  }
+}
