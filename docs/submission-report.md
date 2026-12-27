@@ -81,4 +81,11 @@ Paid services: none
 
 ### For the reviewer
 
-No submitted code was built or started. These checks cannot show that a plugin is harmless. Read the source for code that updates itself, downloads programs, runs logic from a server or is obfuscated, and compare what it does with the access above. Look at the images and the texts.
+No submitted code was built or started. These checks cannot show that a plugin is harmless. Read the source for code that updates itself, downloads programs, runs logic from a server or is obfuscated, and compare what it does with the access above.
+
+Then look at the images and the texts. Send the plugin back, and say why, when one of these is not so:
+
+- The icon says what the plugin is, at 32 pixels and without its name.
+- Keys leave the wallpaper visible, unless a fill means something or the user chooses it.
+- The pictures show real keys, can be read, and look good.
+- The texts are true, short and plain.

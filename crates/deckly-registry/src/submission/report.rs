@@ -339,7 +339,14 @@ impl Report {
              No submitted code was built or started. These checks cannot show that a plugin \
              is harmless. Read the source for code that updates itself, downloads programs, \
              runs logic from a server or is obfuscated, and compare what it does with the \
-             access above. Look at the images and the texts.\n",
+             access above.\n\n\
+             Then look at the images and the texts. Send the plugin back, and say \
+             why, when one of these is not so:\n\n\
+             - The icon says what the plugin is, at 32 pixels and without its name.\n\
+             - Keys leave the wallpaper visible, unless a fill means something or the \
+             user chooses it.\n\
+             - The pictures show real keys, can be read, and look good.\n\
+             - The texts are true, short and plain.\n",
         );
         out
     }

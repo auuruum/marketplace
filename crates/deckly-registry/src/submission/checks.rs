@@ -352,7 +352,10 @@ impl<'a> Checker<'a> {
             }
         }
         if self.release.media.screenshots.is_empty() {
-            self.report.warn(CHECK, "there are no screenshots");
+            self.report.block(
+                CHECK,
+                "there are no screenshots: show at least one picture of the plugin's keys",
+            );
         }
         self.report.finished(CHECK);
     }
