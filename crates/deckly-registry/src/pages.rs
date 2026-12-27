@@ -6,6 +6,10 @@
 //! plugin is wanted or whether Deckly is installed, so there is one page per
 //! plugin and both ways are offered on it.
 //!
+//! The page of a listed plugin opens the link by itself, without a script, so
+//! the button is one click for who has Deckly. A browser that finds no program
+//! for the link stays on the page, which then says where to get Deckly.
+//!
 //! The pages are not signed and Deckly never reads them. A link names only a
 //! plugin's ID; what Deckly then shows and installs comes from the signed
 //! catalog. All texts are written by publishers, so everything is escaped.
@@ -130,7 +134,7 @@ fn page(
         )
     });
     let note = |text: String| format!("<p class=\"note\">{text}</p>\n");
-    let (note, open) = match standing {
+    let (note, open) = match &standing {
         Standing::Listed => (String::new(), true),
         Standing::Suspended(why) => (
             note(format!(
@@ -146,6 +150,13 @@ fn page(
             )),
             false,
         ),
+    };
+    let refresh = match standing {
+        Standing::Listed => {
+            format!("<meta http-equiv=\"refresh\" content=\"0; url=deckly://install/{id}\">\n")
+        }
+        // There is something to read first, and nothing to install.
+        Standing::Suspended(_) | Standing::Unlisted(_) => String::new(),
     };
     let first = FIRST_DECKLY.max(release.deckly.min.clone());
     let (main, needs, author) = if open {
@@ -170,7 +181,7 @@ fn page(
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{refresh}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="{sentence}">
 <title>{name} for Deckly</title>

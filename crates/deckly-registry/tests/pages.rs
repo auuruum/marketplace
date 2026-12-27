@@ -43,6 +43,8 @@ fn every_listed_plugin_has_a_page_that_leads_to_deckly() {
         let html = page(&site, &id);
         ids += 1;
         assert!(html.contains(&format!("href=\"deckly://install/{id}\"")));
+        // One click in the README is enough for who has Deckly.
+        assert!(html.contains(&format!("content=\"0; url=deckly://install/{id}\"")));
         for text in [
             ">Open in Deckly</a>",
             ">Get Deckly</a>",
@@ -99,6 +101,7 @@ fn a_withheld_plugin_says_why() {
             "{state}"
         );
         assert_eq!(html.contains("deckly://install/"), opens, "{state}");
+        assert!(!html.contains("http-equiv=\"refresh\""), "{state}");
         assert!(html.contains("Get Deckly"));
     }
 }

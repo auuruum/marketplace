@@ -97,6 +97,10 @@ nothing.
 - The button **Install in Deckly** in a README leads to that page, as GitHub
   removes `deckly:` links from READMEs. The page has **Open in Deckly**
   (`deckly://install/<id>`), **Get Deckly**, and the line for the README.
+- The page of a listed plugin opens that link by itself (`http-equiv="refresh"`),
+  so who has Deckly gets there with the one click in the README, after the
+  browser's own question. Who does not have it stays on the page. A suspended
+  plugin's page opens nothing by itself.
 - No scripts, so it cannot tell whether Deckly is installed. It says from which
   version on Deckly opens the links: `FIRST_DECKLY` in
   `crates/deckly-registry/src/pages.rs`. **Set it to the version that is
