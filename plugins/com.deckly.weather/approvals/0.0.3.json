@@ -1,0 +1,29 @@
+{
+  "id": "com.deckly.weather",
+  "version": "0.0.3",
+  "publisher": "deckly",
+  "authorization": "owner authorization, no independent review",
+  "approver": 132217203,
+  "approved_at": "2026-12-27T22:24:16Z",
+  "run": 52180780238,
+  "pull_request": 12,
+  "head": "55cfc326aa580bd23a86912c73db90644611afaa",
+  "registry": "542cc36b096e83e60e03fc3a113ddea14e9f306f",
+  "submitter": 132217203,
+  "pushers": [
+    132217203
+  ],
+  "publisher_account": 355535738,
+  "builders": [
+    "deckly-app/plugin-workflows/.github/workflows/build-plugin.yml@512a2deabda21ac35d5f4506c14fd4629f6cd41c"
+  ],
+  "previous": "0.0.2",
+  "candidate": "bbf4ecc0e123e60deddf4bdea2e382b9a6a65237d6464aff2cb87753cd423100",
+  "files": [
+    {
+      "path": "plugins/com.deckly.weather/releases/0.0.3.json",
+      "sha256": "4616ef6c3824e9f8c5418870739ecfe28da4933ce432f7cc78c6afb129fc559e"
+    }
+  ],
+  "superseded": []
+}
