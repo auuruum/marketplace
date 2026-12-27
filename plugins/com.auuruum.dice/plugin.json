@@ -1,0 +1,9 @@
+{
+  "id": "com.auuruum.dice",
+  "badge": "community",
+  "publisher": {
+    "id": "auuruum",
+    "name": "auuruum"
+  },
+  "repository": "https://github.com/auuruum/dice"
+}
